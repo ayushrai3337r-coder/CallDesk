@@ -16,58 +16,67 @@
   </div>
 </section>
 
-<header class="bar"><h1>CallDesk</h1></header>
-
 <main>
-  <section id="v-calls" class="view on">
-    <div class="status">
-      <div>
-        <div class="st"><span class="dot" id="dot"></span><span id="stat">Call answering is off</span></div>
-        <div class="sub" id="sub">Turn on to answer calls you miss</div>
-      </div>
-      <label class="sw"><input type="checkbox" id="tog" aria-label="Call answering"><span></span></label>
+  <section id="v-keys" class="view on">
+    <div class="numrow">
+      <div id="num" class="num"></div>
+      <button id="back" class="back hidden" aria-label="Delete digit"></button>
     </div>
-    <div id="warn" class="notice hidden">Setup is incomplete. Open Settings and finish the checklist.</div>
-    <div class="sec"><h2>Messages</h2><span id="count"></span></div>
-    <ul id="list" class="rows"></ul>
-    <p id="empty" class="empty hidden">No messages yet. When you miss a call, the caller's message will appear here.</p>
+    <div class="keys" id="keys"></div>
+    <button id="call" class="call" aria-label="Call"></button>
+  </section>
+
+  <section id="v-rec" class="view">
+    <h1 class="page">Recents</h1>
+    <ul id="rlist" class="list"></ul>
+    <p id="rempty" class="empty hidden"></p>
+  </section>
+
+  <section id="v-msg" class="view">
+    <h1 class="page">Messages</h1>
+    <div class="assist">
+      <div><div class="at" id="stat">Assistant is off</div><div class="as" id="sub">Answers calls you miss</div></div>
+      <label class="sw"><input type="checkbox" id="tog" aria-label="Assistant"><span></span></label>
+    </div>
+    <div id="warn" class="notice hidden">Finish the setup in Settings so the assistant can answer calls.</div>
+    <ul id="list" class="list"></ul>
+    <p id="empty" class="empty hidden">No messages yet. When the assistant takes a call, the caller's message is saved here.</p>
   </section>
 
   <section id="v-set" class="view">
-    <div class="sec"><h2>Setup checklist</h2></div>
-    <ul class="rows">
-      <li class="item"><div class="meta"><b>Permissions</b><small>Phone, call log, microphone, notifications</small></div><span class="tag" id="t-perms"></span><button class="link" id="b-perms">Allow</button></li>
-      <li class="item"><div class="meta"><b>Background running</b><small>Keeps answering reliable</small></div><span class="tag" id="t-batt"></span><button class="link" id="b-batt">Allow</button></li>
-      <li class="item"><div class="meta"><b>Call audio access</b><small>Needed so the microphone is not muted during calls</small></div><span class="tag" id="t-acc"></span><button class="link" id="b-acc">Enable</button></li>
+    <h1 class="page">Settings</h1>
+    <h2 class="grp">Setup</h2>
+    <ul class="list">
+      <li class="row"><div class="meta"><b>Default phone app</b><small>Required to answer and dial calls</small></div><span class="tag" id="t-role"></span><button class="link" id="b-role">Set</button></li>
+      <li class="row"><div class="meta"><b>Permissions</b><small>Calls, call log, microphone, notifications</small></div><span class="tag" id="t-perms"></span><button class="link" id="b-perms">Allow</button></li>
+      <li class="row"><div class="meta"><b>Background running</b><small>Stops Android from closing the app</small></div><span class="tag" id="t-batt"></span><button class="link" id="b-batt">Allow</button></li>
     </ul>
 
-    <div class="sec"><h2>Greeting</h2></div>
+    <h2 class="grp">Assistant</h2>
     <div class="form">
+      <label for="greeting">Greeting</label>
       <textarea id="greeting" rows="4" maxlength="300"></textarea>
       <label for="lang">Voice language</label>
       <select id="lang"><option value="en-IN">English (India)</option><option value="hi-IN">Hindi</option><option value="en-US">English (US)</option></select>
       <label for="route">Audio output</label>
-      <select id="route"><option value="voice">Call volume (try first)</option><option value="media">Media volume (try if the caller hears nothing)</option></select>
+      <select id="route"><option value="voice">Call volume</option><option value="media">Media volume</option></select>
       <label for="ring">Answer after <b id="rv">15</b> seconds</label>
       <input type="range" id="ring" min="6" max="40">
       <label for="rsec">Record up to <b id="cv">30</b> seconds</label>
       <input type="range" id="rsec" min="10" max="90" step="5">
-      <button class="btn" id="save">Save changes</button>
+      <button class="btn" id="save">Save</button>
     </div>
 
-    <div class="sec"><h2>Security</h2></div>
+    <h2 class="grp">Privacy</h2>
     <div class="form">
-      <label for="pin">App PIN (4 digits, leave empty to remove)</label>
+      <label for="pin">App PIN (4 digits, empty to remove)</label>
       <input type="password" id="pin" inputmode="numeric" maxlength="4">
       <button class="btn alt" id="setpin">Update PIN</button>
     </div>
   </section>
 </main>
 
-<nav class="tabs" id="tabs">
-  <button data-v="v-calls" class="on"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></svg>Messages</button>
-  <button data-v="v-set"><svg viewBox="0 0 24 24"><path d="M19.400 13a7.500 7.500 0 0 0 0-2l2.100-1.600-2-3.500-2.500 1a7.700 7.700 0 0 0-1.700-1L15 3.200h-4l-.400 2.700a7.700 7.700 0 0 0-1.700 1l-2.500-1-2 3.500L6.600 11a7.500 7.500 0 0 0 0 2l-2.100 1.600 2 3.500 2.500-1a7.700 7.700 0 0 0 1.700 1l.4 2.700h4l.4-2.700a7.700 7.700 0 0 0 1.700-1l2.500 1 2-3.500zM12 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z"/></svg>Settings</button>
-</nav>
+<nav class="nav" id="nav"></nav>
 <div id="toast" class="toast"></div>
 <script src="app.js"></script>
 </body>
