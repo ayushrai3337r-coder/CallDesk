@@ -11,15 +11,16 @@ object Store {
     private fun f(c: Context) = File(c.filesDir, "calls.json")
     fun recDir(c: Context) = File(c.filesDir, "rec").also { it.mkdirs() }
 
+    private const val GREETING = "Hello, this is Ayush's personal assistant. Ayush isn't available at the moment. May I know your name, and the reason for your call? Please speak after the beep."
+
     fun settings(c: Context): JSONObject {
-        val s = p(c).getString("settings", null)
+        val s = p(c).getString("settings2", null)
         if (s != null) return JSONObject(s)
         return JSONObject()
             .put("enabled", false).put("ringSeconds", 15).put("recordSeconds", 30)
-            .put("lang", "en-IN")
-            .put("greeting", "Hello. Ayush cannot take your call right now. Please say your name and the reason for calling after the tone. Thank you.")
+            .put("lang", "en-IN").put("route", "voice").put("greeting", GREETING)
     }
-    fun saveSettings(c: Context, json: String) { p(c).edit().putString("settings", json).apply() }
+    fun saveSettings(c: Context, json: String) { p(c).edit().putString("settings2", json).apply() }
 
     fun calls(c: Context): JSONArray = if (f(c).exists()) JSONArray(f(c).readText()) else JSONArray()
 

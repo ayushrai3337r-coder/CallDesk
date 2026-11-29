@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.os.Build
+import android.os.PowerManager
 import android.os.Bundle
 import android.provider.Settings
 import android.util.Base64
@@ -38,10 +39,11 @@ class MainActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
-        window.statusBarColor = Color.parseColor("#0F1226")
-        window.navigationBarColor = Color.parseColor("#0F1226")
+        window.statusBarColor = Color.parseColor("#FFFFFF")
+        window.decorView.systemUiVisibility = android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+        window.navigationBarColor = Color.parseColor("#FFFFFF")
         web = WebView(this)
-        web.setBackgroundColor(Color.parseColor("#0F1226"))
+        web.setBackgroundColor(Color.parseColor("#F4F5F7"))
         web.settings.apply {
             javaScriptEnabled = true
             allowFileAccess = false
@@ -68,6 +70,16 @@ class MainActivity : Activity() {
         }
         @JavascriptInterface fun perms(): Boolean = granted()
         @JavascriptInterface fun ask() { runOnUiThread { requestPermissions(needed(), 1) } }
+        @JavascriptInterface fun status(): String {
+            val pw = getSystemService(POWER_SERVICE) as PowerManager
+            val en = Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: ""
+            return JSONObject().put("perms", granted())
+                .put("battery", pw.isIgnoringBatteryOptimizations(packageName))
+                .put("access", en.contains(packageName)).toString()
+        }
+        @JavascriptInterface fun access() {
+            runOnUiThread { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+        }
         @JavascriptInterface fun battery() {
             runOnUiThread { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
         }

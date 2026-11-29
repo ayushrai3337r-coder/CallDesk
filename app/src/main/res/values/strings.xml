@@ -1,0 +1,3 @@
+<resources>
+    <string name="acc_desc">Lets CallDesk keep microphone access while it records a message from a caller. It does not read your screen.</string>
+</resources>
